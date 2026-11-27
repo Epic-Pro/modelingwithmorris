@@ -109,6 +109,13 @@ nav a{color:rgba(255,255,255,.84)}nav a:hover{color:#fff}
 header a.mark,.mark{color:#fff}
 .photo img{box-shadow:12px 12px 0 var(--sky)}
 footer{border-top:none}
+
+/* sticky header */
+header{position:sticky;top:0;z-index:100;transition:padding .25s ease,box-shadow .25s ease}
+header.scrolled{padding:12px 0;box-shadow:0 4px 18px rgba(8,30,55,.28)}
+html.has-bg header{background:rgba(15,76,129,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+section[id],.hero,#top{scroll-margin-top:84px}
+@media(max-width:820px){section[id],.hero,#top{scroll-margin-top:120px}header.scrolled{padding:8px 0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
@@ -159,6 +166,8 @@ footer{border-top:none}
 
 <footer><div class="wrap"><span>&copy; <span id="y"></span> Morris Mulela</span><span><a href="index.html">Financial modeling, valuation and CRE underwriting</a></span></div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
+(function(){var h=document.querySelector('header');if(!h)return;function f(){h.classList.toggle('scrolled',window.scrollY>40)}f();window.addEventListener('scroll',f,{passive:true})})();
+
 (function(){
   var files=['images/bg-1.jpg','images/bg-2.jpg','images/bg-3.jpg','images/bg-4.jpg'],ok=[],pending=files.length;
   files.forEach(function(f){var im=new Image();im.onload=function(){ok.push(f);done()};im.onerror=done;im.src=f});

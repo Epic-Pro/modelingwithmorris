@@ -118,6 +118,50 @@ header.scrolled{padding:12px 0;box-shadow:0 4px 18px rgba(8,30,55,.28)}
 html.has-bg header{background:rgba(15,76,129,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 section[id],.hero,#top{scroll-margin-top:84px}
 @media(max-width:820px){section[id],.hero,#top{scroll-margin-top:120px}header.scrolled{padding:8px 0}}
+
+/* icon links and payments */
+.tiles{display:flex;gap:26px;flex-wrap:wrap}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;font-family:inherit}
+.tile .ic{width:64px;height:64px;border-radius:18px;background:#fff;border:1px solid var(--rule);display:grid;place-items:center;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tile svg{width:34px;height:34px}
+.tile .ic img.logoimg{width:42px;height:42px;object-fit:contain}
+.tile:hover{color:var(--accent)}.tile:hover .ic{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 8px 18px rgba(15,76,129,.14)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.paybox{margin-top:20px;padding:16px 20px;border:1px solid var(--rule);border-radius:8px;max-width:440px;font-size:16px;background:#fff}
+.paybox[hidden]{display:none}
+
+/* aligned, smaller contact + payments */
+.contact{padding:72px 0 64px}
+.contact h2,#payments h2{font-size:clamp(22px,2.8vw,32px);line-height:1.2;max-width:none;margin-bottom:12px}
+.contact p{margin-bottom:18px}
+.tile .ic{width:52px;height:52px;border-radius:14px}
+.tile svg{width:28px;height:28px}
+.tile .ic img.logoimg{width:36px;height:36px}
+.tile{font-size:13px;gap:6px}
+.tiles{gap:22px}
+
+/* horizontal testimonials */
+.rwrap{position:relative}
+.rscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:#9db8d3 transparent;overscroll-behavior-x:contain}
+.rscroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.rscroll::-webkit-scrollbar{height:6px}.rscroll::-webkit-scrollbar-thumb{background:#9db8d3;border-radius:6px}
+.rcard{flex:0 0 min(86vw,380px);scroll-snap-align:start;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative}
+.rcard .rq{font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:1.5;color:var(--ink);position:relative}
+.rcard .rfoot{border-top:1px solid var(--rule);padding-top:14px;font-size:14px;color:var(--soft)}
+.rcard .rfoot b{display:block;color:var(--navy);font-size:15px;font-weight:600}
+.rnav{display:flex;gap:10px;margin-top:6px}
+.rnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:#fff;color:var(--navy);font-size:18px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.rnav button:hover:not(:disabled){background:#0f4c81;color:#fff;border-color:#0f4c81}
+.rnav button:disabled{opacity:.35;cursor:default}
+.rnav.off{display:none}
+@media(max-width:820px){.rnav{display:none}}
+@media(prefers-reduced-motion:reduce){.rscroll{scroll-behavior:auto}}
+
+@media(max-width:820px){header nav{display:flex;flex-wrap:wrap;gap:8px 16px;width:100%}header nav a{margin:0}}
+
+.rshot{flex-basis:min(88vw,430px);padding:10px;align-items:center;justify-content:center;text-decoration:none}
+.rshot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.rshot:hover{border-color:var(--accent)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
@@ -127,7 +171,7 @@ section[id],.hero,#top{scroll-margin-top:84px}
 
 <header><div class="wrap">
   <a class="mark" href="#top">Morris Mulela</a>
-  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#terms">Terms</a><a class="talk" href="#contact">Let's talk</a></nav>
+  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews" id="navreviews">Testimonials</a><a href="#terms">Terms</a><a class="talk" href="#contact">Let's talk</a></nav>
 </div></header>
 
 <main id="top">
@@ -194,22 +238,52 @@ section[id],.hero,#top{scroll-margin-top:84px}
 
 <section id="reviews"><div class="wrap">
   <div class="head"><div class="k">Clients</div><div><h2>What clients say</h2><p class="sub">Feedback from clients I've worked with, taken from my Upwork profile.</p></div></div>
-  <div class="row review"><h3><small>PASTE PROJECT TITLE</small>PASTE CLIENT FIRST NAME OR ROLE</h3><p class="quote">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p></div>
-  <div class="row review"><h3><small>PASTE PROJECT TITLE</small>PASTE CLIENT FIRST NAME OR ROLE</h3><p class="quote">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p></div>
-  <div class="row review"><h3><small>PASTE PROJECT TITLE</small>PASTE CLIENT FIRST NAME OR ROLE</h3><p class="quote">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p></div>
+  <div class="rwrap">
+    <div class="rscroll" id="rscroll" tabindex="0" role="region" aria-label="Client testimonials, scroll sideways">
+      <article class="rcard review"><p class="rq">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p><div class="rfoot"><b>PASTE CLIENT FIRST NAME OR ROLE</b><span>PASTE PROJECT TITLE</span></div></article>
+      <article class="rcard review"><p class="rq">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p><div class="rfoot"><b>PASTE CLIENT FIRST NAME OR ROLE</b><span>PASTE PROJECT TITLE</span></div></article>
+      <article class="rcard review"><p class="rq">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p><div class="rfoot"><b>PASTE CLIENT FIRST NAME OR ROLE</b><span>PASTE PROJECT TITLE</span></div></article>
+      <article class="rcard review"><p class="rq">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p><div class="rfoot"><b>PASTE CLIENT FIRST NAME OR ROLE</b><span>PASTE PROJECT TITLE</span></div></article>
+      <article class="rcard review"><p class="rq">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p><div class="rfoot"><b>PASTE CLIENT FIRST NAME OR ROLE</b><span>PASTE PROJECT TITLE</span></div></article>
+    </div>
+    <div class="rnav" id="rnav"><button type="button" id="rprev" aria-label="Previous testimonials">&larr;</button><button type="button" id="rnext" aria-label="Next testimonials">&rarr;</button></div>
+  </div>
+</div></section>
+
+<section id="payments"><div class="wrap">
+  <div class="head"><div class="k">Payments</div><div><h2>Payment Methods Accepted:</h2></div></div>
+  <div class="head" style="margin-bottom:0"><div></div><div>
+    <div class="tiles">
+      <a class="tile pay" href="PASTE-PAYPAL-LINK-HERE" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="PayPal"><path fill="#002991" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg></span><span>PayPal</span></a>
+      <a class="tile pay" href="PASTE-PAYONEER-LINK-HERE" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Payoneer"><path fill="#FF4800" d="M1.474 3.31c.234 1.802 1.035 5.642 1.398 7.263.095.459.201.853.298 1.013.501.865.907-.287.907-.287C5.644 6.616 3.17 3.597 2.38 2.787c-.139-.15-.384-.332-.608-.396-.32-.095-.374.086-.374.236.01.148.065.565.075.682zm21.835-1.463c.31.224 1.386 1.355 0 1.526-1.984.234-5.76.373-12.022 5.61C8.92 10.968 3.607 16.311.76 22.957a.181.181 0 01-.216.106c-.255-.074-.714-.352-.48-1.418.32-1.44 3.201-8.938 10.817-15.552 2.485-2.155 8.416-7.232 12.426-4.245z"/></svg></span><span>Payoneer</span></a>
+      <button class="tile" id="mpesabtn" type="button" aria-expanded="false" aria-controls="mpesabox"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="#4CAF50" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="#4CAF50" stroke-width="1.8" stroke-linecap="round"/></svg><img class="logoimg" src="images/mpesa.png" alt="" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'"></span><span>M-Pesa</span></button>
+    </div>
+    <div class="paybox" id="mpesabox" hidden>M-Pesa: <b>PASTE YOUR NUMBER OR TILL/PAYBILL DETAILS HERE</b></div>
+  </div></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
+  <div class="head" style="margin-bottom:0"><div class="k">Contact</div><div>
   <h2>Not sure where to start? Tell me what you're working on.</h2>
   <p>No formal brief needed. A few lines about your project and when you need it is enough, and we'll work out the rest together. I usually reply within a few hours.</p>
-  <p style="margin-bottom:22px"><a class="big" href="mailto:morrismulela@gmail.com">morrismulela@gmail.com</a></p>
   <p style="margin:0 0 26px;font-size:16px">Looking for help with your own finances? <a href="personal-planning.html">See personal financial planning</a>.</p>
-  <div class="more"><a href="https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share">Hire me on Upwork</a><a href="https://www.linkedin.com/in/financial-analyst-morris-john">LinkedIn</a></div>
+  <div class="more tiles" style="margin-top:6px"><a class="tile" href="https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Upwork"><path fill="#6FDA44" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></span><span>Upwork</span></a><a class="tile" href="https://www.linkedin.com/in/financial-analyst-morris-john" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 256 256" role="img" aria-label="LinkedIn"><path fill="#0a66c2" d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.91 39.91 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186zM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009s9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97zM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg></span><span>LinkedIn</span></a><a class="tile" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=morrismulela@gmail.com" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Gmail"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Gmail</span></a></div>
+</div></div>
 </div></section>
 </main>
 
 <footer><div class="wrap"><span>&copy; <span id="y"></span> Morris Mulela</span><span>Financial modeling, valuation and CRE underwriting &middot; <a href="personal-planning.html">Personal financial planning</a></span></div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var ask='https://mail.google.com/mail/?view=cm&fs=1&to=morrismulela@gmail.com&su=';
+  document.querySelectorAll('a.pay').forEach(function(a){if(!/^(https:|mailto:)/.test(a.getAttribute('href'))){a.setAttribute('href',ask+encodeURIComponent('Payment details request'))}});
+  var box=document.getElementById('mpesabox'),btn=document.getElementById('mpesabtn');
+  if(box&&btn){
+    if(/PASTE/.test(box.textContent))box.innerHTML='Message me for my M-Pesa payment details: <a href="'+ask+encodeURIComponent('M-Pesa payment details request')+'" target="_blank" rel="noopener">request details</a>';
+    btn.addEventListener('click',function(){box.hidden=!box.hidden;btn.setAttribute('aria-expanded',!box.hidden)});
+  }
+})();
+
 (function(){var h=document.querySelector('header');if(!h)return;function f(){h.classList.toggle('scrolled',window.scrollY>40)}f();window.addEventListener('scroll',f,{passive:true})})();
 
 (function(){
@@ -235,7 +309,7 @@ section[id],.hero,#top{scroll-margin-top:84px}
 })();
 
 (function(){
-  var sel='.hero .wrap>div,.photo,.facts,.head,.row,.defs>div,ol.steps li,.contact h2,.contact p,.contact .more';
+  var sel='.hero .wrap>div,.photo,.facts,.head,.row,.defs>div,ol.steps li,.rwrap';
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.querySelector('.defs')});
   var cnt=new Map();
   els.forEach(function(e){e.classList.add('rv');var p=e.parentNode,i=cnt.get(p)||0;cnt.set(p,i+1);e.style.transitionDelay=Math.min(i*90,360)+'ms'});
@@ -245,6 +319,31 @@ section[id],.hero,#top{scroll-margin-top:84px}
 })();
 
 document.querySelectorAll('a.sample').forEach(function(a){if(a.getAttribute('href').indexOf('https://')!==0)a.parentNode.style.display='none'});
-(function(){var r=document.querySelectorAll('.review'),shown=0;r.forEach(function(e){if(/PASTE/.test(e.textContent))e.style.display='none';else shown++});if(!shown){var sec=document.getElementById('reviews');if(sec)sec.style.display='none'}})();</script>
+(function(){
+  var sc=document.getElementById('rscroll'),prev=document.getElementById('rprev'),next=document.getElementById('rnext'),nav=document.getElementById('rnav');
+  if(!sc)return;
+  var UP='https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share';
+  var texts=0;
+  [].slice.call(document.querySelectorAll('.review')).forEach(function(e){if(/PASTE/.test(e.textContent))e.style.display='none';else texts++});
+  function step(){var c=sc.querySelector('.rcard:not([style*="none"])');return c?c.getBoundingClientRect().width+20:300}
+  function upd(){var max=sc.scrollWidth-sc.clientWidth;nav.classList.toggle('off',max<4);prev.disabled=sc.scrollLeft<4;next.disabled=sc.scrollLeft>max-4}
+  var smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  prev.addEventListener('click',function(){sc.scrollBy({left:-step(),behavior:smooth?'smooth':'auto'})});
+  next.addEventListener('click',function(){sc.scrollBy({left:step(),behavior:smooth?'smooth':'auto'})});
+  sc.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var def=null;
+  if(!texts){def=document.createElement('article');def.className='rcard';
+    def.innerHTML='<p class="rq">Read what clients say about working with me, in their own words, on my Upwork profile.</p><div class="rfoot"><a href="'+UP+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">See reviews on Upwork &rarr;</a></div>';
+    sc.appendChild(def)}
+  /* screenshot reviews: images/review-1.png ... review-8.png */
+  var N=8,ok=[],left=N;
+  for(var i=1;i<=N;i++)(function(i){var im=new Image();var f='images/review-'+i+'.png';
+    im.onload=function(){ok[i]=f;fin()};im.onerror=fin;im.src=f})(i);
+  function fin(){if(--left)return;var any=0;
+    for(var i=1;i<=N;i++)if(ok[i]){any++;var a=document.createElement('a');a.className='rcard rshot';a.href=ok[i];a.target='_blank';a.rel='noopener';
+      a.innerHTML='<img src="'+ok[i]+'" alt="Client review screenshot '+any+'">';sc.appendChild(a)}
+    if(any&&def)def.remove();upd()}
+  upd();
+})();</script>
 </body>
 </html>

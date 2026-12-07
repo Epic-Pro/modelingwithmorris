@@ -162,6 +162,9 @@ section[id],.hero,#top{scroll-margin-top:84px}
 .rshot{flex-basis:min(88vw,430px);padding:10px;align-items:center;justify-content:center;text-decoration:none}
 .rshot img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;object-fit:contain;border-radius:6px}
 .rshot:hover{border-color:var(--accent)}
+
+.rscroll.auto{scroll-snap-type:none;scrollbar-width:none}
+.rscroll.auto::-webkit-scrollbar{display:none}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
@@ -185,7 +188,7 @@ section[id],.hero,#top{scroll-margin-top:84px}
   <figure class="photo"><img src="photo.jpg" alt="Morris Mulela"><figcaption>Morris Mulela, financial modeling &amp; valuation specialist</figcaption></figure>
 </div></div>
 
-<div class="wrap"><p class="facts">8 years of experience, 900+ models built, <span>Top Rated on Upwork with a 98% job success score.</span></p></div>
+<div class="wrap"><p class="facts">Eight years of experience, 900+ models built, <span>Top Rated on Upwork with a 98% job success score.</span></p></div>
 
 <section id="about"><div class="wrap">
   <div class="head"><div class="k">About</div><h2>Clear assumptions. Market Research-Backed Data.</h2></div>
@@ -237,7 +240,7 @@ section[id],.hero,#top{scroll-margin-top:84px}
 </div></section>
 
 <section id="reviews"><div class="wrap">
-  <div class="head"><div class="k">Clients</div><div><h2>What clients say</h2><p class="sub">Feedback from clients I've worked with, taken from my Upwork profile, DM and other freelancing platforms.</p></div></div>
+  <div class="head"><div class="k">Clients</div><div><h2>What clients say</h2><p class="sub">Feedback from clients I've worked with, taken from my Upwork profile.</p></div></div>
   <div class="rwrap">
     <div class="rscroll" id="rscroll" tabindex="0" role="region" aria-label="Client testimonials, scroll sideways">
       <article class="rcard review"><p class="rq">&ldquo;PASTE THE CLIENT'S EXACT WORDS HERE.&rdquo;</p><div class="rfoot"><b>PASTE CLIENT FIRST NAME OR ROLE</b><span>PASTE PROJECT TITLE</span></div></article>
@@ -320,17 +323,55 @@ section[id],.hero,#top{scroll-margin-top:84px}
 
 document.querySelectorAll('a.sample').forEach(function(a){if(a.getAttribute('href').indexOf('https://')!==0)a.parentNode.style.display='none'});
 (function(){
-  var sc=document.getElementById('rscroll'),prev=document.getElementById('rprev'),next=document.getElementById('rnext'),nav=document.getElementById('rnav');
+  var sc=document.getElementById('rscroll'),prev=document.getElementById('rprev'),next=document.getElementById('rnext'),nav=document.getElementById('rnav'),sec=document.getElementById('reviews');
   if(!sc)return;
   var UP='https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var texts=0;
   [].slice.call(document.querySelectorAll('.review')).forEach(function(e){if(/PASTE/.test(e.textContent))e.style.display='none';else texts++});
-  function step(){var c=sc.querySelector('.rcard:not([style*="none"])');return c?c.getBoundingClientRect().width+20:300}
-  function upd(){var max=sc.scrollWidth-sc.clientWidth;nav.classList.toggle('off',max<4);prev.disabled=sc.scrollLeft<4;next.disabled=sc.scrollLeft>max-4}
-  var smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  prev.addEventListener('click',function(){sc.scrollBy({left:-step(),behavior:smooth?'smooth':'auto'})});
-  next.addEventListener('click',function(){sc.scrollBy({left:step(),behavior:smooth?'smooth':'auto'})});
-  sc.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  /* auto-scroll state */
+  var autoOn=false,W=0,pos=0,last=0,held=false,pausedUntil=0,visible=true,raf=0;
+  function real(){return [].slice.call(sc.querySelectorAll('.rcard:not([data-clone])')).filter(function(c){return c.style.display!=='none'})}
+  function step(){var c=real()[0];return c?c.getBoundingClientRect().width+20:300}
+  function upd(){
+    if(autoOn){nav.classList.remove('off');prev.disabled=false;next.disabled=false;return}
+    var max=sc.scrollWidth-sc.clientWidth;nav.classList.toggle('off',max<4);prev.disabled=sc.scrollLeft<4;next.disabled=sc.scrollLeft>max-4}
+  function setupAuto(){
+    [].slice.call(sc.querySelectorAll('[data-clone]')).forEach(function(c){c.remove()});
+    autoOn=false;sc.classList.remove('auto');
+    var cards=real();
+    if(reduce||cards.length<2){upd();return}
+    W=cards.reduce(function(t,c){return t+c.getBoundingClientRect().width+20},0);
+    var g=0;
+    while(sc.scrollWidth<2*W+sc.clientWidth&&g++<6){cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('data-clone','1');k.setAttribute('aria-hidden','true');[].slice.call(k.querySelectorAll('a')).forEach(function(x){x.setAttribute('tabindex','-1')});sc.appendChild(k)})}
+    autoOn=true;sc.classList.add('auto');
+    sc.scrollLeft=W;pos=sc.scrollLeft;last=0;
+    if(!raf)raf=requestAnimationFrame(tick);
+    upd();
+  }
+  function tick(t){
+    raf=requestAnimationFrame(tick);
+    if(!autoOn)return;
+    if(!last)last=t;var dt=Math.min(t-last,64);last=t;
+    if(held||!visible||document.hidden||t<pausedUntil){pos=sc.scrollLeft;return}
+    pos+=dt*0.035;
+    if(pos>=2*W)pos-=W;
+    sc.scrollLeft=pos;
+  }
+  function hold(){held=true}
+  function release(){held=false;pos=sc.scrollLeft;pausedUntil=performance.now()+1500}
+  sc.addEventListener('mouseenter',hold);sc.addEventListener('mouseleave',release);
+  sc.addEventListener('focusin',hold);sc.addEventListener('focusout',release);
+  sc.addEventListener('touchstart',hold,{passive:true});sc.addEventListener('touchend',function(){held=false;pos=sc.scrollLeft;pausedUntil=performance.now()+3000},{passive:true});
+  nav.addEventListener('mouseenter',hold);nav.addEventListener('mouseleave',release);
+  var smooth=!reduce;
+  prev.addEventListener('click',function(){pausedUntil=performance.now()+4000;sc.scrollBy({left:-step(),behavior:smooth?'smooth':'auto'})});
+  next.addEventListener('click',function(){pausedUntil=performance.now()+4000;sc.scrollBy({left:step(),behavior:smooth?'smooth':'auto'})});
+  sc.addEventListener('scroll',function(){
+    if(autoOn){if(sc.scrollLeft>=2*W)sc.scrollLeft-=W;else if(sc.scrollLeft<=1)sc.scrollLeft+=W}
+    upd()},{passive:true});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setupAuto,250)});
+  if('IntersectionObserver' in window&&sec){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:0}).observe(sec)}
   var def=null;
   if(!texts){def=document.createElement('article');def.className='rcard';
     def.innerHTML='<p class="rq">Read what clients say about working with me, in their own words, on my Upwork profile.</p><div class="rfoot"><a href="'+UP+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">See reviews on Upwork &rarr;</a></div>';
@@ -342,8 +383,8 @@ document.querySelectorAll('a.sample').forEach(function(a){if(a.getAttribute('hre
   function fin(){if(--left)return;var any=0;
     for(var i=1;i<=N;i++)if(ok[i]){any++;var a=document.createElement('a');a.className='rcard rshot';a.href=ok[i];a.target='_blank';a.rel='noopener';
       a.innerHTML='<img src="'+ok[i]+'" alt="Client review screenshot '+any+'">';sc.appendChild(a)}
-    if(any&&def)def.remove();upd()}
-  upd();
+    if(any&&def)def.remove();setupAuto()}
+  setupAuto();
 })();</script>
 </body>
 </html>

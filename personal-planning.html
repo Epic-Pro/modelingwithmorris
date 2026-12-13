@@ -137,11 +137,49 @@ section[id],.hero,#top{scroll-margin-top:84px}
 .tile .ic img.logoimg{width:36px;height:36px}
 .tile{font-size:13px;gap:6px}
 .tiles{gap:22px}
+/* ===== Porsche-inspired scroll experience ===== */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:#a9d2f7;transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:200;pointer-events:none}
+nav a.active:not(.talk){color:#fff;box-shadow:inset 0 -2px 0 #a9d2f7}
+.hero{min-height:calc(100vh - 89px);display:flex;align-items:center;position:relative}
+.hero>.wrap{width:100%;transform:translateY(calc(var(--hp,0)*-46px));opacity:calc(1 - var(--hp,0)*.9);will-change:transform,opacity}
+html.has-bg .hero{background:linear-gradient(180deg,rgba(11,40,72,.74),rgba(15,76,129,.9))}
+.cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.7);border-radius:14px;opacity:calc(1 - var(--hp,0)*3)}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* spec-style figures */
+.figsX{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:54px 0 50px;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-1.5px;color:var(--navy)}
+.fig b i{font-style:normal;font-size:.55em;color:var(--accent);margin-left:2px;letter-spacing:0}
+.fig>span{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+/* services showcase */
+.svc-tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-bottom:34px;scrollbar-width:none}
+.svc-tabs::-webkit-scrollbar{display:none}
+.svc-tabs button{flex:0 0 auto;background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-1px;padding:14px 18px;font:inherit;font-size:15.5px;font-weight:500;color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+.svc-tabs button:hover{color:var(--navy)}
+.svc-tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--accent)}
+.svc-panel{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.svc-panel[hidden]{display:none}
+.svc-panel.show{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.svc-main small{font-size:13px;color:var(--accent);display:block;margin-bottom:6px}
+.svc-main h3{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.12;color:var(--navy);margin-bottom:14px}
+.svc-main p{color:var(--soft);max-width:480px;margin-bottom:22px}
+.go{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.go:after{content:"\2192";transition:transform .2s}.go:hover:after{transform:translateX(5px)}
+.svc-toggle{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;margin-bottom:20px;background:#fff}
+.svc-toggle button{border:none;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--soft);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.svc-toggle button.on{background:#0f4c81;color:#fff}
+.svc-list{list-style:none;border-top:1px solid var(--rule)}
+.svc-list[hidden]{display:none}
+.svc-list li{padding:15px 0;border-bottom:1px solid var(--rule);color:var(--ink);padding-left:26px;position:relative}
+.svc-list li:before{content:"";position:absolute;left:2px;top:23px;width:10px;height:2px;background:var(--accent)}
+@media(max-width:820px){.svc-panel{grid-template-columns:1fr;gap:26px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
 <div class="bgstack" aria-hidden="true"><div class="bg"></div><div class="bg"></div></div>
 
 <header><div class="wrap">
@@ -157,13 +195,27 @@ section[id],.hero,#top{scroll-margin-top:84px}
     <p class="in">Insurance, investments and long-term wealth are easier to decide on when you can see how they fit together. I build you a simple model of your finances, so you know where you stand and what each choice would change.</p>
     <div class="links"><a href="#contact">Start a conversation</a><a href="#help">See how I can help</a></div>
   </div>
-</div></div>
+<a class="cue" href="#help" aria-label="Scroll to content"><span></span></a></div></div>
 
 <section id="help"><div class="wrap">
   <div class="head"><div class="k">How I can help</div><div><h2>Three questions people usually bring me</h2></div></div>
-  <div class="row"><h3><small>Insurance</small>Do I have the right cover?</h3><p>You get a clear picture of what you're covered for, what a loss could cost you and where the gaps are, so you can talk to insurers knowing what you actually need.</p></div>
-  <div class="row"><h3><small>Investing</small>Am I investing in line with my goals?</h3><p>You get a plan built around your goals, time horizon and comfort with risk, with projections that show how different choices could play out over time.</p></div>
-  <div class="row"><h3><small>Wealth</small>Where will my money be in ten or twenty years?</h3><p>You get your income, spending, savings and investments in one model, with scenarios for retirement, big purchases and changes in income.</p></div>
+  <div class="svc"><div class="svc-tabs" role="tablist" aria-label="Areas"><button type="button" role="tab" id="tab-0" aria-controls="svc-0" aria-selected="true" tabindex="0">Insurance cover</button><button type="button" role="tab" id="tab-1" aria-controls="svc-1" aria-selected="false" tabindex="-1">Investing</button><button type="button" role="tab" id="tab-2" aria-controls="svc-2" aria-selected="false" tabindex="-1">Long-term wealth</button></div>
+    <div class="svc-panel" id="svc-0" role="tabpanel" aria-labelledby="tab-0">
+      <div class="svc-main"><small>Insurance</small><h3>Do I have the right cover?</h3><p>You get a clear picture of what you're covered for, what a loss could cost you and where the gaps are, so you can talk to insurers knowing what you actually need.</p><a class="go" href="#contact">Start a conversation</a></div>
+      <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
+        <ul class="svc-list" data-l="get"><li>A picture of what you are covered for</li><li>What a loss could cost you</li><li>Where the gaps are</li></ul><ul class="svc-list" data-l="need" hidden><li>Your current policies and cover</li><li>Your dependants, income and debts</li><li>What you want protected</li></ul></div>
+    </div>
+    <div class="svc-panel" id="svc-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+      <div class="svc-main"><small>Investing</small><h3>Am I investing in line with my goals?</h3><p>You get a plan built around your goals, time horizon and comfort with risk, with projections that show how different choices could play out over time.</p><a class="go" href="#contact">Start a conversation</a></div>
+      <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
+        <ul class="svc-list" data-l="get"><li>A plan built around your goals and time horizon</li><li>Projections that show how choices play out</li><li>A view of risk you are comfortable with</li></ul><ul class="svc-list" data-l="need" hidden><li>Your current investments and savings</li><li>Your goals and when you need the money</li><li>How much risk you are comfortable with</li></ul></div>
+    </div>
+    <div class="svc-panel" id="svc-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="svc-main"><small>Wealth</small><h3>Where will my money be in ten or twenty years?</h3><p>You get your income, spending, savings and investments in one model, with scenarios for retirement, big purchases and changes in income.</p><a class="go" href="#contact">Start a conversation</a></div>
+      <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
+        <ul class="svc-list" data-l="get"><li>Income, spending, savings and investments in one model</li><li>Scenarios for retirement and big purchases</li><li>A plan you can keep updating</li></ul><ul class="svc-list" data-l="need" hidden><li>Your income and regular spending</li><li>Savings, debts and investments</li><li>The big goals ahead, such as retirement or a home</li></ul></div>
+    </div>
+  </div>
 </div></section>
 
 <section><div class="wrap">
@@ -201,6 +253,21 @@ section[id],.hero,#top{scroll-margin-top:84px}
 <footer><div class="wrap"><span>&copy; <span id="y"></span> Morris Mulela</span><span><a href="index.html">Financial modeling, valuation and CRE underwriting</a></span></div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
 (function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,prog=document.getElementById('prog'),hero=document.querySelector('.hero');
+  var tabs=[].slice.call(document.querySelectorAll('.svc-tabs [role=tab]')),panels=[].slice.call(document.querySelectorAll('.svc-panel'));
+  function showTab(i,focus){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+    panels.forEach(function(p,k){p.hidden=k!==i;p.classList.remove('show');if(k===i){void p.offsetWidth;p.classList.add('show')}});if(focus)tabs[i].focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){showTab(i)});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();showTab((i+1)%tabs.length,true)}else if(e.key==='ArrowLeft'){e.preventDefault();showTab((i+tabs.length-1)%tabs.length,true)}})});
+  panels.forEach(function(p){var bs=p.querySelectorAll('.svc-toggle button'),ls=p.querySelectorAll('.svc-list');
+    bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});ls.forEach(function(l){l.hidden=l.getAttribute('data-l')!==b.getAttribute('data-t')})})})});
+  var tk=false;function frame(){tk=false;var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.setProperty('--p',h>0?(y/h).toFixed(4):0);
+    if(hero&&!reduce)hero.style.setProperty('--hp',Math.min(y/(hero.offsetHeight*.7),1).toFixed(3))}
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});frame();
+})();
+
+(function(){
   var ask='https://mail.google.com/mail/?view=cm&fs=1&to=morrismulela@gmail.com&su=';
   document.querySelectorAll('a.pay').forEach(function(a){if(!/^(https:|mailto:)/.test(a.getAttribute('href'))){a.setAttribute('href',ask+encodeURIComponent('Payment details request'))}});
   var box=document.getElementById('mpesabox'),btn=document.getElementById('mpesabtn');
@@ -235,7 +302,7 @@ section[id],.hero,#top{scroll-margin-top:84px}
 })();
 
 (function(){
-  var sel='.hero .wrap>div,.photo,.facts,.head,.row,.defs>div,ol.steps li';
+  var sel='.hero .wrap>div,.photo,.facts,.head,.row,.defs>div,ol.steps li,.svc';
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.querySelector('.defs')});
   var cnt=new Map();
   els.forEach(function(e){e.classList.add('rv');var p=e.parentNode,i=cnt.get(p)||0;cnt.set(p,i+1);e.style.transitionDelay=Math.min(i*90,360)+'ms'});

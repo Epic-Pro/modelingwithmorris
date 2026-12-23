@@ -221,6 +221,70 @@ html.pin .wprog i{display:block;height:100%;background:#a9d2f7;border-radius:3px
 .wlabel{display:none}
 html.pin .wlabel{display:flex;justify-content:space-between;margin:0 max(28px,calc((100vw - 1040px)/2 + 28px)) 22px;font-family:'Newsreader',Georgia,serif;font-size:clamp(24px,2.6vw,32px);color:#fff}
 html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:#a9d2f7;align-self:flex-end}
+
+/* work: simple grid, no pinned scrolling */
+.wsticky{overflow:visible;scroll-snap-type:none}
+.wtrack{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1040px;margin:0 auto;padding:6px 28px 0}
+.wtrack .row{flex:none;min-width:0}
+@media(max-width:820px){.wtrack{grid-template-columns:1fr}}
+.wpin{padding-bottom:84px}
+
+/* ===== inspired by consulting-site patterns ===== */
+.topbar{background:#0b3a66;color:#fff;font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:center;text-align:center;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px}
+.topbar span{color:rgba(255,255,255,.86)}
+.topbar a{background:#fff;color:#0f4c81;text-decoration:none;font-weight:600;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.topbar a:hover{background:#a9d2f7;color:#0f4c81}
+@media(max-width:560px){.topbar span{display:none}.topbar .wrap{justify-content:center}}
+.dd{position:relative;display:inline-block;margin-left:26px}
+.dd>a{margin-left:0}
+.dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:230px;padding:14px 8px 8px;z-index:120}
+.dd-menu:before{content:"";position:absolute;left:0;right:0;top:12px;bottom:0;background:#fff;border-radius:10px;box-shadow:0 14px 34px rgba(8,30,55,.28);z-index:-1}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.dd-menu a{display:block;margin:0;padding:10px 14px;border-radius:7px;color:#152033;font-size:15px;white-space:nowrap}
+.dd-menu a:hover{background:#eef4fa;color:#0f4c81}
+@media(max-width:820px){.dd{margin-left:0}.dd-menu{display:none!important}}
+.btn{display:inline-block;background:#fff;color:#0f4c81;text-decoration:none;font-weight:600;padding:13px 28px;border-radius:999px;transition:background .2s,color .2s}
+.btn:hover{background:#a9d2f7;color:#0f4c81}
+.btn.dark{background:#0f4c81;color:#fff}.btn.dark:hover{background:#0b3a66;color:#fff}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.chk{display:flex;gap:14px;align-items:flex-start}
+.chk svg{flex:0 0 28px;width:28px;height:28px;padding:5px;border-radius:50%;background:#0f4c81;color:#fff;margin-top:2px}
+.chk h3{font-size:20px;line-height:1.25;color:var(--navy);margin-bottom:4px}
+.chk p{font-size:16px;color:var(--soft)}
+.where{margin-top:30px;padding-top:20px;border-top:1px solid var(--rule);color:var(--soft);max-width:640px}
+.where b{color:var(--navy);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.icard{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:12px;padding:24px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.icard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 24px rgba(15,76,129,.12);color:var(--ink)}
+.icard .tag{align-self:flex-start;font-size:12.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);background:#eef4fa;border-radius:999px;padding:3px 11px}
+.icard h3{font-size:21px;line-height:1.3;color:var(--navy)}
+.icard .rd{margin-top:auto;font-size:15px;font-weight:600;color:var(--accent)}
+.cta{background:var(--wash);color:#fff;--ink:#fff;--navy:#fff;--soft:rgba(255,255,255,.84);padding:76px 0;margin-top:84px}
+.cta h2{color:#fff;max-width:720px;margin-bottom:10px}
+.cta p{color:rgba(255,255,255,.86);margin-bottom:26px}
+html.has-bg main>section#cta{background:rgba(15,76,129,.93)}
+@media(max-width:820px){.chks,.cards{grid-template-columns:1fr}}
+
+/* smaller icon tiles */
+.tile .ic{width:40px;height:40px;border-radius:11px}
+.tile svg{width:22px;height:22px}
+.tile .ic img.logoimg{width:28px;height:28px}
+.tile{font-size:12px;gap:5px}
+.tiles{gap:16px}
+
+.cform{display:grid;gap:14px;max-width:540px;margin:0 0 32px}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:5px}
+.cform input,.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #b9c8d9;border-radius:8px;padding:12px 14px}
+.cform textarea{min-height:120px;resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform button.btn{justify-self:start;border:none;cursor:pointer;font:inherit;font-weight:600;font-size:16px}
+.cform .note{font-size:14px;color:var(--soft);margin:0}
+.cform .status{font-size:15px;margin:0;min-height:1.4em;color:var(--navy)}
+.cform .status.err{color:#b3261e}
+@media(max-width:560px){.cform .two{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
@@ -229,18 +293,19 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
 <div class="progress" id="prog" aria-hidden="true"></div>
 <div class="bgstack" aria-hidden="true"><div class="bg"></div><div class="bg"></div></div>
 
+<div class="topbar"><div class="wrap"><span>Financial modeling &amp; valuation for deals, property and growth</span></div></div>
 <header><div class="wrap">
   <a class="mark" href="#top">Morris Mulela</a>
-  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews" id="navreviews">Testimonials</a><a href="#terms">Terms</a><a class="talk" href="#contact">Let's talk</a></nav>
+  <nav><a href="#about">About</a><span class="dd"><a href="#services">Services</a><span class="dd-menu"><a class="sub" href="#services" data-tab="0">M&amp;A &amp; LBO</a><a class="sub" href="#services" data-tab="1">CRE underwriting</a><a class="sub" href="#services" data-tab="2">Valuation</a><a class="sub" href="#services" data-tab="3">FP&amp;A</a><a class="sub" href="#services" data-tab="4">Startups &amp; SaaS</a><a class="sub" href="#services" data-tab="5">Automation</a></span></span><a href="#work">Work</a><a href="#reviews" id="navreviews">Testimonials</a><a href="#terms">Terms</a><a class="talk" href="#contact">Let's talk</a></nav>
 </div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap hero-in">
   <div>
-    <div class="eyebrow">Financial modeling &amp; valuation</div>
+    <div class="eyebrow">Financial clarity for business and investment decisions</div>
     <h1>Know your numbers before you make the <em>big decision.</em></h1>
-    <p class="in">Tell me the decision you're facing, whether it's an acquisition, a property, a valuation or next year's budget. I'll build a model that gives you clarity to decide, and the confidence to present your case to investors, lenders or your team.</p>
-    <div class="links"><a href="#contact">Start a project</a><a href="#work">See examples</a></div>
+    <p class="in">Buying a business, backing a property, raising capital or planning next year? Tell me what you're facing. I'll work through the numbers with you so you can decide with confidence, and explain your case clearly to investors, lenders or your team.</p>
+    <div class="links"><a href="#contact">Tell me what you're facing</a><a href="#work">See problems I've solved</a></div>
   </div>
   <figure class="photo"><img src="photo.jpg" alt="Morris Mulela"><figcaption>Morris Mulela, financial modeling &amp; valuation specialist</figcaption></figure>
 </div><a class="cue" href="#about" aria-label="Scroll to content"><span></span></a></div>
@@ -253,44 +318,44 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
 </div></div>
 
 <section id="about"><div class="wrap">
-  <div class="head"><div class="k">About</div><h2>Clear assumptions. Market Research-Backed Data.</h2></div>
+  <div class="head"><div class="k">About</div><h2>Clear assumptions. Market Research-Backed Data. Decisions you can stand behind.</h2></div>
   <div class="head about" style="margin-bottom:0"><div></div><div>
-    <p>Whether you're acquiring or selling a business or property, investing, raising capital, scaling a startup or planning your financials for the year ahead, I build the model around the question you need answered.</p>
-    <p>I'm Morris, a financial modeling and valuation specialist. I work with M&amp;A, real estate and startup clients around the world, including the US, Canada, the UK, the UAE, China, Australia and New Zealand. The inputs sit in one place and the layout stays simple, so you and your team can follow the logic, change an assumption and see the result straight away, without needing me in the room.</p>
+    <p>Most people who come to me are stuck on one question. Is this deal worth the price? Can this property carry its debt? Will we run out of cash before the next round? I start with that question, not with a spreadsheet.</p>
+    <p>I'm Morris, a financial modeling and valuation specialist. I help business owners, investors and finance teams around the world, including in the US, Canada, the UK, the UAE, China, Australia and New Zealand, get a clear answer and know how it was reached. You can follow the logic, change an assumption and see what happens, without needing me in the room.</p>
     <p><a href="https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share">Read what past clients say on Upwork</a></p>
   </div></div>
 </div></section>
 
 <section id="services"><div class="wrap">
-  <div class="head"><div class="k">Services</div><div><h2>I understand what's at stake in these decisions. Here's how I can help.</h2></div></div>
+  <div class="head"><div class="k">Services</div><div><h2>I understand what's at stake in these decisions. Here's how I can help you through them.</h2></div></div>
   <div class="svc"><div class="svc-tabs" role="tablist" aria-label="Services"><button type="button" role="tab" id="tab-0" aria-controls="svc-0" aria-selected="true" tabindex="0">M&amp;A &amp; LBO</button><button type="button" role="tab" id="tab-1" aria-controls="svc-1" aria-selected="false" tabindex="-1">CRE underwriting</button><button type="button" role="tab" id="tab-2" aria-controls="svc-2" aria-selected="false" tabindex="-1">Valuation</button><button type="button" role="tab" id="tab-3" aria-controls="svc-3" aria-selected="false" tabindex="-1">FP&amp;A</button><button type="button" role="tab" id="tab-4" aria-controls="svc-4" aria-selected="false" tabindex="-1">Startups &amp; SaaS</button><button type="button" role="tab" id="tab-5" aria-controls="svc-5" aria-selected="false" tabindex="-1">Automation</button></div>
     <div class="svc-panel" id="svc-0" role="tabpanel" aria-labelledby="tab-0">
-      <div class="svc-main"><small>Deals</small><h3>M&amp;A &amp; LBO models</h3><p>Weighing an acquisition or preparing to sell? You get sources and uses, debt schedules, returns and synergies, so you know what the deal can bear.</p><a class="go" href="#contact">Start a project</a></div>
+      <div class="svc-main"><small>Deals</small><h3>M&amp;A &amp; LBO models</h3><p>Not sure what a deal can bear, or what price makes sense? We map out how it is funded, whether the debt can be repaid and what return to expect, then test what happens if things go worse than planned.</p><a class="go" href="#contact">Talk it through</a></div>
       <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
         <ul class="svc-list" data-l="get"><li>Sources and uses, and the transaction structure</li><li>Debt schedule with IRR and multiple of money</li><li>Sensitivity and downside cases</li></ul><ul class="svc-list" data-l="need" hidden><li>Financial statements of the target or business</li><li>Deal assumptions such as price and financing</li><li>Your timeline and who will review the model</li></ul></div>
     </div>
     <div class="svc-panel" id="svc-1" role="tabpanel" aria-labelledby="tab-1" hidden>
-      <div class="svc-main"><small>Real estate</small><h3>CRE modeling &amp; underwriting</h3><p>Considering a commercial property? You get an underwriting model covering rent rolls, leases, debt and equity, IRR and equity multiple, plus downside cases.</p><a class="go" href="#contact">Start a project</a></div>
+      <div class="svc-main"><small>Real estate</small><h3>CRE modeling &amp; underwriting</h3><p>Worried a property won't perform the way the brochure says? We test the rents, leases, costs and financing, so you know the likely return and how much room for error you have before you commit.</p><a class="go" href="#contact">Talk it through</a></div>
       <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
         <ul class="svc-list" data-l="get"><li>Rent roll and lease assumptions</li><li>Debt and equity structure with IRR and equity multiple</li><li>Downside and sensitivity cases</li></ul><ul class="svc-list" data-l="need" hidden><li>Offering memorandum or rent roll</li><li>Operating expenses and capital plans</li><li>Financing terms and market assumptions</li></ul></div>
     </div>
     <div class="svc-panel" id="svc-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-      <div class="svc-main"><small>Valuation</small><h3>Business valuation</h3><p>Need to know what a business is worth? You get a range you can defend, built from a DCF, comparable companies and precedent transactions.</p><a class="go" href="#contact">Start a project</a></div>
+      <div class="svc-main"><small>Valuation</small><h3>Business valuation</h3><p>Not sure what a business is really worth, or whether the asking price is fair? You get a value range you can defend in a negotiation, with the reasoning laid out step by step.</p><a class="go" href="#contact">Talk it through</a></div>
       <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
         <ul class="svc-list" data-l="get"><li>Discounted cash flow valuation</li><li>Comparable companies and precedent transactions</li><li>A valuation range with sensitivities</li></ul><ul class="svc-list" data-l="need" hidden><li>Historical financials and projections</li><li>The sector, or the peers you have in mind</li><li>The purpose of the valuation and its date</li></ul></div>
     </div>
     <div class="svc-panel" id="svc-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-      <div class="svc-main"><small>Planning</small><h3>FP&amp;A forecasting</h3><p>Want to see where cash and profit are heading? You get driver-based forecasts, budgets and scenarios you can update yourself.</p><a class="go" href="#contact">Start a project</a></div>
+      <div class="svc-main"><small>Planning</small><h3>FP&amp;A forecasting</h3><p>Unsure where cash and profit are heading? You get a forecast and budget built on what actually drives your business, with scenarios you can update yourself, so surprises show up early.</p><a class="go" href="#contact">Talk it through</a></div>
       <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
         <ul class="svc-list" data-l="get"><li>Driver-based forecast and budget</li><li>Budget against actual, with variances</li><li>Base, upside and downside scenarios</li></ul><ul class="svc-list" data-l="need" hidden><li>Historical statements and the current budget</li><li>The key drivers of your business</li><li>How often you report, and to whom</li></ul></div>
     </div>
     <div class="svc-panel" id="svc-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-      <div class="svc-main"><small>Startups</small><h3>SaaS models &amp; cap tables</h3><p>Running or raising for a startup? You get MRR and ARR forecasts, runway and unit economics (CAC, ARPA, LTV/CAC), plus dilution and exit waterfalls.</p><a class="go" href="#contact">Start a project</a></div>
+      <div class="svc-main"><small>Startups</small><h3>SaaS models &amp; cap tables</h3><p>Wondering how long your cash will last, or how much to raise? We work out your runway, what it costs to win a customer and what each funding round would do to your ownership.</p><a class="go" href="#contact">Talk it through</a></div>
       <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
         <ul class="svc-list" data-l="get"><li>MRR and ARR forecast with cash runway</li><li>Unit economics: CAC, ARPA and LTV/CAC</li><li>Cap table, dilution and exit waterfall</li></ul><ul class="svc-list" data-l="need" hidden><li>Current revenue, costs and cash position</li><li>Pricing and growth assumptions</li><li>Terms of the funding round, if any</li></ul></div>
     </div>
     <div class="svc-panel" id="svc-5" role="tabpanel" aria-labelledby="tab-5" hidden>
-      <div class="svc-main"><small>Efficiency</small><h3>Reporting automation</h3><p>Tired of rebuilding reports every month? You get reporting packs and budget alerts that run on their own.</p><a class="go" href="#contact">Start a project</a></div>
+      <div class="svc-main"><small>Efficiency</small><h3>Reporting automation</h3><p>Spending days every month rebuilding the same reports? We set them up to update themselves and warn you when a budget line is going off track, so your time goes on decisions.</p><a class="go" href="#contact">Talk it through</a></div>
       <div class="svc-side"><div class="svc-toggle"><button type="button" class="on" data-t="get">What you get</button><button type="button" data-t="need">What I need from you</button></div>
         <ul class="svc-list" data-l="get"><li>Reporting packs that build themselves</li><li>Budget alerts when a line goes over</li><li>Checks that tie automated totals to the source</li></ul><ul class="svc-list" data-l="need" hidden><li>Where your data lives today</li><li>Your current report format</li><li>Who receives the reports and when</li></ul></div>
     </div>
@@ -298,33 +363,46 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="head"><div class="k">Work</div><div><h2>Examples of what you could get</h2><p class="sub">Client names and figures stay confidential. Want to see how a model is built? Ask, and I'll walk you through a sample.</p></div></div>
+  <div class="head"><div class="k">Work</div><div><h2>Problems I've helped solve</h2><p class="sub">Client names and figures stay confidential. Want to see how one of these was done? Ask, and I'll walk you through a sample.</p></div></div>
   </div>
-<div class="wpin" id="wpin"><div class="wsticky"><p class="wlabel">Examples of what you could get <span>Keep scrolling &rarr;</span></p><div class="wtrack"><div class="row"><h3><small>Valuation · M&amp;A</small>Valuation for an investment decision</h3><div><p>A confidential electronics company assessed for a possible acquisition. A DCF and comparable companies led to a clear buy-or-sell view.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/valuation.png" target="_blank" rel="noopener"><img src="images/valuation.png" alt="Screenshot: valuation model" onerror="this.parentNode.remove()"></a></div></div>
-  <div class="row"><h3><small>SaaS · Startup</small>SaaS financial model</h3><div><p>MRR and ARR forecasts, cost structure, cash runway in months, and unit metrics including CAC, ARPA and LTV/CAC.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/saas-model.png" target="_blank" rel="noopener"><img src="images/saas-model.png" alt="Screenshot: SaaS model" onerror="this.parentNode.remove()"></a></div></div>
-  <div class="row"><h3><small>FP&amp;A</small>FP&amp;A forecast and budget</h3><div><p>A driver-based forecast with an income statement and three scenarios. Switch the scenario and the expense sheet updates with it.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/fpa-forecast.png" target="_blank" rel="noopener"><img src="images/fpa-forecast.png" alt="Screenshot: FP&A forecast" onerror="this.parentNode.remove()"></a></div></div>
-  <div class="row"><h3><small>Financial statements</small>Three-statement model</h3><div><p>Income statement, balance sheet and cash flow for a demo company, with break-even analysis and a trial balance that ties out.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/three-statement.png" target="_blank" rel="noopener"><img src="images/three-statement.png" alt="Screenshot: three-statement model" onerror="this.parentNode.remove()"></a></div></div>
+<div class="wpin" id="wpin"><div class="wsticky"><p class="wlabel">Problems I've helped solve <span>Keep scrolling &rarr;</span></p><div class="wtrack"><div class="row"><h3><small>Valuation · M&amp;A</small>Should we buy this business?</h3><div><p>A buyer needed to know what a confidential electronics company was worth. A discounted cash flow and comparable companies gave a clear buy-or-sell view.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/valuation.png" target="_blank" rel="noopener"><img src="images/valuation.png" alt="Screenshot: valuation model" onerror="this.parentNode.remove()"></a></div></div>
+  <div class="row"><h3><small>SaaS · Startup</small>How long will our cash last?</h3><div><p>A software startup wanted to know how long its money would last and whether growth paid for itself. Recurring revenue forecasts, cost structure, runway in months and unit economics gave the answer.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/saas-model.png" target="_blank" rel="noopener"><img src="images/saas-model.png" alt="Screenshot: SaaS model" onerror="this.parentNode.remove()"></a></div></div>
+  <div class="row"><h3><small>FP&amp;A</small>What if next year goes differently?</h3><div><p>A business needed a budget it could trust when conditions change. A driver-based forecast with three scenarios let the team switch between them and see the costs update straight away.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/fpa-forecast.png" target="_blank" rel="noopener"><img src="images/fpa-forecast.png" alt="Screenshot: FP&A forecast" onerror="this.parentNode.remove()"></a></div></div>
+  <div class="row"><h3><small>Financial statements</small>Do the numbers hold together?</h3><div><p>A company wanted its profit, assets and cash to tell one consistent story. Linked income statement, balance sheet and cash flow, with break-even analysis and a trial balance that ties out, delivered it.</p><p class="samplelink"><a class="sample" href="PASTE-GOOGLE-DRIVE-LINK-HERE" target="_blank" rel="noopener">View sample &rarr;</a></p><a class="shot" href="images/three-statement.png" target="_blank" rel="noopener"><img src="images/three-statement.png" alt="Screenshot: three-statement model" onerror="this.parentNode.remove()"></a></div></div>
 </div><div class="wprog"><i></i></div></div></div></section>
 
 
 
+<section id="why"><div class="wrap">
+  <div class="head"><div class="k">Why me</div><div><h2>Why work with me</h2><p class="sub">You're trusting me with a decision that matters. Here's what you can count on.</p></div></div>
+  <div class="head" style="margin-bottom:0"><div></div><div>
+    <div class="chks">
+      <div class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>You can see where every number comes from</h3><p>Clear assumptions, labeled inputs and built-in checks, so you and your reviewers can follow the logic and trust the result.</p></div></div>
+      <div class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Ready for the people you answer to</h3><p>When investors, lenders or your team need to see the results, I can add a memo or presentation that explains them plainly.</p></div></div>
+      <div class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>One person for the whole question</h3><p>Deal, property, valuation, forecast or startup finance, you work with the same person from first conversation to handover.</p></div></div>
+      <div class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Experience you can check</h3><p>Top Rated on Upwork, with eight years of experience and 900+ models built for clients around the world.</p></div></div>
+    </div>
+    <p class="where"><b>Clients I have worked with are based in</b> the US, Canada, the UK, the UAE, China, Australia and New Zealand.</p>
+  </div></div>
+</div></section>
+
 <section id="terms"><div class="wrap">
-  <div class="head"><div class="k">Terms</div><div><h2>Modeling 101</h2><p class="sub">Four terms you'll meet when making these decisions, explained plainly.</p></div></div>
+  <div class="head"><div class="k">Terms</div><div><h2>Finance terms, in plain English</h2><p class="sub">You don't need a finance background to work with me. Here are four terms you may hear, explained simply.</p></div></div>
   <div class="head" style="margin-bottom:0"><div></div><div class="defs" style="grid-template-columns:1fr 1fr">
-    <div><h3>What is a DCF?</h3><p>A discounted cash flow values a business by the cash it is expected to produce, adjusted for time and risk. It tells you what the business is worth today.</p></div>
-    <div><h3>What is an LBO?</h3><p>A leveraged buyout acquires a company mostly with borrowed money. The model shows you whether the company can carry the debt and what return to expect.</p></div>
-    <div><h3>What is CRE underwriting?</h3><p>It is the analysis that tells you whether a commercial property deserves your money: income, expenses, financing and exit, tested against realistic and adverse cases.</p></div>
-    <div><h3>What is FP&amp;A?</h3><p>Financial planning and analysis covers budgets, forecasts and variance reports. It shows you where the business is heading and why it is off plan.</p></div>
+    <div><h3>What is a DCF?</h3><p>A discounted cash flow values a business by the cash it is expected to produce, adjusted for time and risk. In other words, what the business is worth to you today.</p></div>
+    <div><h3>What is an LBO?</h3><p>A leveraged buyout acquires a company mostly with borrowed money. The key question is whether the company can carry the debt, and what return you can expect.</p></div>
+    <div><h3>What is CRE underwriting?</h3><p>It is the check on whether a commercial property deserves your money: income, costs, financing and eventual sale, tested against both realistic and bad outcomes.</p></div>
+    <div><h3>What is FP&amp;A?</h3><p>Financial planning and analysis covers budgets, forecasts and variance reports. It shows you where the business is heading and why it is off plan, so you can act sooner.</p></div>
   </div></div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="head"><div class="k">Process</div><div><h2>What working together looks like</h2></div></div>
+  <div class="head"><div class="k">Process</div><div><h2>How we'll solve it together</h2></div></div>
   <ol class="steps">
-    <li><b>Conversation</b>You share the details of the decision you're making, the information you have and what you expect to receive.</li>
-    <li><b>Build</b>I build your model with clear assumptions, labeled inputs and built-in checks, so every number can be traced.</li>
-    <li><b>Review</b>We go through the results together, and I help you stress-test the assumptions that matter most.</li>
-    <li><b>Handover</b>You get the model and a short guide. If others need to see the results, I add a memo or presentation that explains them, and I'm here if questions come up.</li>
+    <li><b>Understand</b>You tell me the decision you're facing, what information you have and what you need to walk away with.</li>
+    <li><b>Work it out</b>I do the analysis with clear assumptions, labeled inputs and built-in checks, so every number can be traced.</li>
+    <li><b>Test it</b>We go through the results together and stress-test the assumptions that matter most, so you know how far you can trust them.</li>
+    <li><b>Hand over</b>You get the answer, the working behind it and a short guide. If others need to see the results, I add a memo or presentation, and I'm here if questions come up.</li>
   </ol>
 </div></section>
 
@@ -354,18 +432,73 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
   </div></div>
 </div></section>
 
+<section class="cta" id="cta"><div class="wrap">
+  <h2>Facing a financial decision and not sure where to start?</h2>
+  <p>Tell me what's on your mind. I usually reply within a few hours.</p>
+  <a class="btn" href="#contact">Send me a message</a>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
   <div class="head" style="margin-bottom:0"><div class="k">Contact</div><div>
-  <h2>Not sure where to start? Tell me what you're working on.</h2>
-  <p>No formal brief needed. A few lines about your project and when you need it is enough, and we'll work out the rest together. I usually reply within a few hours.</p>
+  <h2>Not sure where to start? Tell me what you're facing.</h2>
+  <p>No formal brief needed. A few lines about your situation and when you need an answer is enough, and we'll work out the rest together. I usually reply within a few hours.</p>
   <p style="margin:0 0 26px;font-size:16px">Looking for help with your own finances? <a href="personal-planning.html">See personal financial planning</a>.</p>
-  <div class="more tiles" style="margin-top:6px"><a class="tile" href="https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Upwork"><path fill="#6FDA44" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></span><span>Upwork</span></a><a class="tile" href="https://www.linkedin.com/in/financial-analyst-morris-john" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 256 256" role="img" aria-label="LinkedIn"><path fill="#0a66c2" d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.91 39.91 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186zM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009s9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97zM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg></span><span>LinkedIn</span></a><a class="tile" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=morrismulela@gmail.com" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Gmail"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Gmail</span></a></div>
+  <form class="cform" id="cform" novalidate>
+    <div class="two">
+      <div><label for="cf-name">First name</label><input id="cf-name" name="name" type="text" autocomplete="given-name" required></div>
+      <div><label for="cf-email">Email address</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <div><label for="cf-msg">What are you trying to decide or solve?</label><textarea id="cf-msg" name="message" placeholder="A few lines is plenty, for example the decision, the timeline and what you already have." required></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="cf-web">Leave this empty</label><input id="cf-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn dark" type="submit">Send message</button>
+    <p class="status" id="cstatus" role="status" aria-live="polite"></p>
+    <p class="note">Prefer a quick chat? Use any of the icons below.</p>
+  </form>
+  <div class="more tiles" style="margin-top:6px"><a class="tile" href="https://www.upwork.com/freelancers/~01b039c23030c9f135?mp_source=share" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Upwork"><path fill="#6FDA44" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></span><span>Upwork</span></a><a class="tile" href="https://www.linkedin.com/in/financial-analyst-morris-john" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 256 256" role="img" aria-label="LinkedIn"><path fill="#0a66c2" d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4c-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.91 39.91 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186zM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009s9.851-22.014 22.008-22.016c12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97zM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg></span><span>LinkedIn</span></a><a class="tile" id="wa" href="https://wa.me/PASTE-WHATSAPP-NUMBER-HERE?text=Hello%20Morris%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span>WhatsApp</span></a><a class="tile" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=morrismulela@gmail.com" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Gmail"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span>Gmail</span></a></div>
 </div></div>
 </div></section>
 </main>
 
 <footer><div class="wrap"><span>&copy; <span id="y"></span> Morris Mulela</span><span>Financial modeling, valuation and CRE underwriting &middot; <a href="personal-planning.html">Personal financial planning</a></span></div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var ENDPOINT='PASTE-FORM-ENDPOINT-HERE';
+  var f=document.getElementById('cform');if(!f)return;
+  var st=document.getElementById('cstatus'),btn=f.querySelector('button');
+  function say(t,err){st.textContent=t;st.className='status'+(err?' err':'')}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=f.name.value.trim(),em=f.email.value.trim(),m=f.message.value.trim();
+    if(f._gotcha.value)return;
+    if(!n||!m){say('Please add your first name and a short message.',true);return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say('Please enter a valid email address.',true);return}
+    if(ENDPOINT.indexOf('https://')===0){
+      btn.disabled=true;say('Sending\u2026');
+      var fd=new FormData(f);
+      fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
+        if(r.ok){f.reset();say('Thank you, '+n+'. Your message has been sent and I will reply by email, usually within a few hours.')}
+        else{say('Sorry, that did not send. Please try again, or use the Gmail icon below.',true)}
+        btn.disabled=false;
+      }).catch(function(){btn.disabled=false;say('Sorry, that did not send. Please check your connection or use the Gmail icon below.',true)});
+    }else{
+      var body='Name: '+n+'\nEmail: '+em+'\n\n'+m;
+      var url='https://mail.google.com/mail/?view=cm&fs=1&to=morrismulela@gmail.com&su='+encodeURIComponent('Project enquiry from '+n)+'&body='+encodeURIComponent(body);
+      var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+      say('Opening Gmail with your message. Press Send there to finish.');
+    }
+  });
+})();
+
+(function(){
+  var mail='https://mail.google.com/mail/?view=cm&fs=1&to=morrismulela@gmail.com&su=';
+  document.querySelectorAll('a.book').forEach(function(a){if(a.getAttribute('href').indexOf('https://')!==0)a.setAttribute('href',mail+encodeURIComponent('Book a call'))});
+  document.querySelectorAll('a.icard').forEach(function(a){if(a.getAttribute('href').indexOf('https://')!==0)a.setAttribute('href','https://www.linkedin.com/in/financial-analyst-morris-john')});
+  document.querySelectorAll('.dd-menu a.sub').forEach(function(a){a.addEventListener('click',function(){if(window.showSvcTab)window.showSvcTab(+a.getAttribute('data-tab'))})});
+})();
+
+(function(){var a=document.getElementById('wa');if(!a)return;
+  if(!/wa\.me\/\d{8,15}/.test(a.getAttribute('href')))a.setAttribute('href','https://mail.google.com/mail/?view=cm&fs=1&to=morrismulela@gmail.com&su='+encodeURIComponent('Project enquiry'));})();
+
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.documentElement,prog=document.getElementById('prog'),hero=document.querySelector('.hero');
@@ -377,6 +510,7 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
   if(figs&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){count();io.disconnect()}},{threshold:.4});io.observe(figs)}
   /* services tabs */
   var tabs=[].slice.call(document.querySelectorAll('.svc-tabs [role=tab]')),panels=[].slice.call(document.querySelectorAll('.svc-panel'));
+  window.showSvcTab=function(i){showTab(i)};
   function showTab(i,focus){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
     panels.forEach(function(p,k){p.hidden=k!==i;p.classList.remove('show');if(k===i){void p.offsetWidth;p.classList.add('show')}});
     if(focus)tabs[i].focus();var t=tabs[i];if(t.scrollIntoView&&t.parentNode.scrollWidth>t.parentNode.clientWidth){t.parentNode.scrollTo({left:t.offsetLeft-20,behavior:'smooth'})}}
@@ -385,11 +519,11 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
   panels.forEach(function(p){var bs=p.querySelectorAll('.svc-toggle button'),ls=p.querySelectorAll('.svc-list');
     bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});ls.forEach(function(l){l.hidden=l.getAttribute('data-l')!==b.getAttribute('data-t')})})})});
   /* scroll spy + progress + hero fade + pinned work */
-  var links=[].slice.call(document.querySelectorAll('header nav a[href^="#"]:not(.talk)')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  var links=[].slice.call(document.querySelectorAll('header nav a[href^="#"]:not(.talk):not(.sub)')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   var wpin=document.getElementById('wpin'),track=wpin&&wpin.querySelector('.wtrack'),stick=wpin&&wpin.querySelector('.wsticky'),extra=0,pinned=false;
   function pinSetup(){
     if(!wpin)return;
-    var on=window.innerWidth>=900&&!reduce;
+    var on=false;
     root.classList.toggle('pin',on);pinned=on;
     if(!on){wpin.style.height='';track.style.transform='';return}
     extra=Math.max(0,track.scrollWidth-window.innerWidth);
@@ -446,7 +580,7 @@ html.pin .wlabel span{font-family:'Public Sans',sans-serif;font-size:14px;color:
 })();
 
 (function(){
-  var sel='.hero .wrap>div,.photo,.facts,.head,.row,.defs>div,ol.steps li,.rwrap,.figs,.svc';
+  var sel='.hero .wrap>div,.photo,.facts,.head,.row,.defs>div,ol.steps li,.rwrap,.figs,.svc,.chk,.icard,.cta .wrap';
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.querySelector('.defs')&&!e.closest('.wtrack')});
   var cnt=new Map();
   els.forEach(function(e){e.classList.add('rv');var p=e.parentNode,i=cnt.get(p)||0;cnt.set(p,i+1);e.style.transitionDelay=Math.min(i*90,360)+'ms'});
